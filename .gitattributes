@@ -1,0 +1,3 @@
+.sqlx/** text eol=lf
+*.rs text eol=lf
+*.sql text eol=lf

@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -9,52 +10,280 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get appTitle => 'SchoolSmart';
+  String get absent => 'Vắng mặt';
 
   @override
-  String get studentsManagement => 'Quản lý Học sinh';
+  String get accountHint => 'Tài khoản do quản trị viên nhà trường cấp.';
 
   @override
-  String get attendanceManagement => 'Quản lý Điểm danh';
-
-  @override
-  String get gradesManagement => 'Quản lý Lớp';
-
-  @override
-  String get addNewStudent => 'Thêm Học sinh Mới';
+  String get activate => 'Kích hoạt';
 
   @override
   String get addNewGrade => 'Thêm Lớp Mới';
 
   @override
-  String get searchStudents => 'Tìm kiếm học sinh theo tên hoặc email...';
+  String get addNewStudent => 'Thêm Học sinh Mới';
 
   @override
-  String get searchGrades => 'Tìm kiếm lớp...';
-
-  @override
-  String get grade => 'Lớp';
-
-  @override
-  String get allGrades => 'Tất cả Lớp';
-
-  @override
-  String get name => 'Tên';
-
-  @override
-  String get email => 'Email';
-
-  @override
-  String get phoneNumber => 'Số điện thoại';
-
-  @override
-  String get phone => 'Số điện thoại';
+  String get addUser => 'Thêm giáo viên';
 
   @override
   String get address => 'Địa chỉ';
 
   @override
+  String get admin => 'Quản trị viên';
+
+  @override
+  String get allGrades => 'Tất cả Lớp';
+
+  @override
+  String alreadyMarked(String name) {
+    return '$name đã được điểm danh';
+  }
+
+  @override
+  String get appTitle => 'SchoolSmart';
+
+  @override
+  String get archive => 'Lưu trữ';
+
+  @override
+  String areYouSureYouWantToDeleteStudent(String studentName) {
+    return 'Bạn có chắc chắn muốn xóa $studentName? Hành động này không thể hoàn tác.';
+  }
+
+  @override
+  String get attendance => 'Điểm danh';
+
+  @override
+  String get attendanceRate => 'Tỷ lệ Điểm danh';
+
+  @override
+  String get cameraDenied =>
+      'Chưa cấp quyền camera. Hãy bật trong cài đặt hệ thống.';
+
+  @override
+  String get cameraUnavailable => 'Không mở được camera.';
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get captureAgain => 'Chụp lại';
+
+  @override
+  String get captureHint => 'Tốt. Hãy xoay nhẹ đầu.';
+
+  @override
+  String get changePassword => 'Đổi mật khẩu';
+
+  @override
+  String get confirm => 'Xác nhận';
+
+  @override
+  String get consentBody =>
+      'Ứng dụng chỉ lưu mẫu số hóa của khuôn mặt, không lưu ảnh. Mẫu được mã hóa, chỉ dùng để điểm danh và có thể xóa bất cứ lúc nào.';
+
+  @override
+  String get consentConfirm =>
+      'Phụ huynh đã đồng ý cho học sinh này dùng nhận diện khuôn mặt.';
+
+  @override
+  String get consentTitle => 'Sự đồng ý của phụ huynh';
+
+  @override
+  String get currentPassword => 'Mật khẩu hiện tại';
+
+  @override
+  String get dark => 'Tối';
+
+  @override
   String get dateOfBirth => 'Ngày sinh';
+
+  @override
+  String daysRecorded(int count) {
+    return '$count ngày có điểm danh';
+  }
+
+  @override
+  String get deactivate => 'Vô hiệu hóa';
+
+  @override
+  String get delete => 'Xóa';
+
+  @override
+  String get deleteStudent => 'Xóa Học sinh';
+
+  @override
+  String get edit => 'Sửa';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get enrollAgain => 'Đăng ký lại';
+
+  @override
+  String get enrollFace => 'Đăng ký khuôn mặt';
+
+  @override
+  String get eraseFace => 'Xóa dữ liệu khuôn mặt';
+
+  @override
+  String get eraseFaceMessage =>
+      'Mẫu khuôn mặt và sự đồng ý sẽ bị xóa trên máy chủ và trên các thiết bị ở lần đồng bộ kế tiếp.';
+
+  @override
+  String get errorBadCredentials => 'Sai tên đăng nhập hoặc mật khẩu.';
+
+  @override
+  String get errorNoAccess =>
+      'Không tìm thấy hoặc bạn không có quyền truy cập.';
+
+  @override
+  String get errorOffline => 'Không kết nối được máy chủ.';
+
+  @override
+  String get errorSessionExpired =>
+      'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.';
+
+  @override
+  String get errorTooManyAttempts =>
+      'Thử quá nhiều lần. Hãy thử lại sau 15 phút.';
+
+  @override
+  String get errorUnexpected => 'Đã có lỗi xảy ra.';
+
+  @override
+  String get excused => 'Có phép';
+
+  @override
+  String get faceBright => 'Quá sáng';
+
+  @override
+  String get faceCloser => 'Lại gần hơn';
+
+  @override
+  String get faceConfirmed => 'Đã xác nhận';
+
+  @override
+  String get faceDark => 'Quá tối';
+
+  @override
+  String get faceEngineFailed => 'Không khởi động được nhận diện khuôn mặt.';
+
+  @override
+  String faceEnrolled(String guardian) {
+    return 'Đã đăng ký khuôn mặt. Người đồng ý: $guardian.';
+  }
+
+  @override
+  String get faceMultiple => 'Mỗi lần một người';
+
+  @override
+  String get faceNone => 'Hãy nhìn vào camera';
+
+  @override
+  String get faceNotEnrolled => 'Chưa đăng ký khuôn mặt.';
+
+  @override
+  String get faceNotLive => 'Cần khuôn mặt thật';
+
+  @override
+  String get faceStill => 'Giữ yên';
+
+  @override
+  String get faceStraight => 'Nhìn thẳng';
+
+  @override
+  String get faceUnknown => 'Không nhận ra';
+
+  @override
+  String get faceVerifying => 'Đang xác minh…';
+
+  @override
+  String get grade => 'Lớp';
+
+  @override
+  String greeting(String name) {
+    return 'Xin chào, $name';
+  }
+
+  @override
+  String get guardianName => 'Họ tên phụ huynh';
+
+  @override
+  String get inactive => 'Không hoạt động';
+
+  @override
+  String get language => 'Ngôn ngữ';
+
+  @override
+  String lastSynced(DateTime time) {
+    final intl.DateFormat timeDateFormat = intl.DateFormat.Hm(localeName);
+    final String timeString = timeDateFormat.format(time);
+
+    return 'Đồng bộ lúc $timeString';
+  }
+
+  @override
+  String get late => 'Đi muộn';
+
+  @override
+  String get light => 'Sáng';
+
+  @override
+  String get logout => 'Đăng xuất';
+
+  @override
+  String get logoutMessage => 'Dữ liệu trên thiết bị này sẽ bị xóa.';
+
+  @override
+  String logoutUnsent(int count) {
+    return '$count bản ghi chưa gửi sẽ bị mất.';
+  }
+
+  @override
+  String get manageClasses => 'Quản lý lớp';
+
+  @override
+  String get manageUsers => 'Quản lý tài khoản';
+
+  @override
+  String get markRestAbsent => 'Còn lại: vắng';
+
+  @override
+  String markedAs(String name, String status) {
+    return '$name: $status';
+  }
+
+  @override
+  String get name => 'Họ và tên';
+
+  @override
+  String get neverSynced => 'Chưa đồng bộ';
+
+  @override
+  String get newPassword => 'Mật khẩu mới (ít nhất 10 ký tự)';
+
+  @override
+  String get noClasses => 'Bạn chưa được phân công lớp nào.';
+
+  @override
+  String get noEnrolledFaces =>
+      'Lớp này chưa có học sinh nào đăng ký khuôn mặt.';
+
+  @override
+  String get noStudentsFound => 'Không tìm thấy học sinh nào';
+
+  @override
+  String get notMarked => 'Chưa điểm danh';
+
+  @override
+  String get overview => 'Tổng quan';
+
+  @override
+  String get parentEmail => 'Email phụ huynh';
 
   @override
   String get parentName => 'Tên phụ huynh';
@@ -63,280 +292,92 @@ class AppLocalizationsVi extends AppLocalizations {
   String get parentPhone => 'SĐT phụ huynh';
 
   @override
-  String get parentEmail => 'Email phụ huynh';
+  String get password => 'Mật khẩu';
 
   @override
-  String get studentCode => 'Mã học sinh';
-
-  @override
-  String get status => 'Trạng thái';
-
-  @override
-  String get active => 'Hoạt động';
-
-  @override
-  String get inactive => 'Không hoạt động';
-
-  @override
-  String get created => 'Tạo lúc';
-
-  @override
-  String get createdAt => 'Tạo lúc';
-
-  @override
-  String get updated => 'Cập nhật lúc';
-
-  @override
-  String get actions => 'Hành động';
-
-  @override
-  String get edit => 'Sửa';
-
-  @override
-  String get delete => 'Xóa';
-
-  @override
-  String get save => 'Lưu';
-
-  @override
-  String get cancel => 'Hủy';
-
-  @override
-  String get confirm => 'Xác nhận';
-
-  @override
-  String get yes => 'Có';
-
-  @override
-  String get no => 'Không';
-
-  @override
-  String get loading => 'Đang tải...';
-
-  @override
-  String get loadingStudents => 'Đang tải danh sách học sinh...';
-
-  @override
-  String get loadingGrades => 'Đang tải danh sách lớp...';
-
-  @override
-  String get noStudentsFound => 'Không tìm thấy học sinh nào';
-
-  @override
-  String get noGradesFound => 'Không tìm thấy lớp nào';
-
-  @override
-  String get tryAdjustingSearch => 'Hãy thử điều chỉnh tìm kiếm hoặc bộ lọc';
-
-  @override
-  String get addFirstStudent => 'Thêm Học sinh Đầu tiên';
-
-  @override
-  String get addFirstGrade => 'Thêm Lớp Đầu tiên';
-
-  @override
-  String get studentsFound => 'học sinh được tìm thấy';
-
-  @override
-  String get gradesFound => 'lớp được tìm thấy';
-
-  @override
-  String get refresh => 'Làm mới';
-
-  @override
-  String get retry => 'Thử lại';
-
-  @override
-  String get error => 'Lỗi';
-
-  @override
-  String get errorLoadingStudents => 'Lỗi khi tải danh sách học sinh';
-
-  @override
-  String get errorLoadingGrades => 'Lỗi khi tải danh sách lớp';
-
-  @override
-  String get failedToLoadGrades => 'Không thể tải danh sách lớp';
-
-  @override
-  String get studentAddedSuccessfully => 'Thêm học sinh thành công!';
-
-  @override
-  String get studentUpdatedSuccessfully => 'Cập nhật học sinh thành công!';
-
-  @override
-  String get studentDeletedSuccessfully => 'Xóa học sinh thành công!';
-
-  @override
-  String get gradeAddedSuccessfully => 'Thêm lớp thành công!';
-
-  @override
-  String get gradeUpdatedSuccessfully => 'Cập nhật lớp thành công!';
-
-  @override
-  String get gradeDeletedSuccessfully => 'Xóa lớp thành công!';
-
-  @override
-  String get areYouSureDeleteStudent =>
-      'Bạn có chắc chắn muốn xóa học sinh này?';
-
-  @override
-  String get areYouSureDeleteGrade => 'Bạn có chắc chắn muốn xóa lớp này?';
-
-  @override
-  String get thisActionCannotBeUndone => 'Hành động này không thể hoàn tác.';
-
-  @override
-  String get attendance => 'Điểm danh';
+  String get phone => 'Số điện thoại';
 
   @override
   String get present => 'Có mặt';
 
   @override
-  String get absent => 'Vắng mặt';
+  String get rejectedByServer => 'bị máy chủ từ chối';
 
   @override
-  String get late => 'Đi muộn';
+  String rejectedRecords(int count) {
+    return '$count bản ghi bị máy chủ từ chối';
+  }
 
   @override
-  String get attendanceSummary => 'Tóm tắt Điểm danh';
+  String get reports => 'Báo cáo';
 
   @override
-  String get totalStudents => 'Tổng số Học sinh';
+  String get resetPassword => 'Đặt lại mật khẩu';
 
   @override
-  String get presentCount => 'Có mặt';
+  String get restore => 'Khôi phục';
 
   @override
-  String get absentCount => 'Vắng mặt';
+  String get retry => 'Thử lại';
 
   @override
-  String get lateCount => 'Đi muộn';
+  String get save => 'Lưu';
 
   @override
-  String get attendanceRate => 'Tỷ lệ Điểm danh';
+  String get scanFaces => 'Quét khuôn mặt';
 
   @override
-  String get selectDate => 'Chọn Ngày';
-
-  @override
-  String get markAllPresent => 'Đánh dấu Tất cả Có mặt';
-
-  @override
-  String get markAllAbsent => 'Đánh dấu Tất cả Vắng mặt';
-
-  @override
-  String get saveAttendance => 'Lưu Điểm danh';
-
-  @override
-  String get attendanceSavedSuccessfully => 'Lưu điểm danh thành công!';
-
-  @override
-  String get login => 'Đăng nhập';
-
-  @override
-  String get register => 'Đăng ký';
-
-  @override
-  String get username => 'Tên đăng nhập';
-
-  @override
-  String get password => 'Mật khẩu';
-
-  @override
-  String get confirmPassword => 'Xác nhận mật khẩu';
-
-  @override
-  String get forgotPassword => 'Quên mật khẩu?';
-
-  @override
-  String get dontHaveAccount => 'Chưa có tài khoản?';
-
-  @override
-  String get alreadyHaveAccount => 'Đã có tài khoản?';
-
-  @override
-  String get signUp => 'Đăng ký';
-
-  @override
-  String get signIn => 'Đăng nhập';
-
-  @override
-  String get logout => 'Đăng xuất';
-
-  @override
-  String get profile => 'Hồ sơ';
+  String get searchStudents => 'Tìm theo tên hoặc mã';
 
   @override
   String get settings => 'Cài đặt';
 
   @override
-  String get language => 'Ngôn ngữ';
+  String get signIn => 'Đăng nhập';
 
   @override
-  String get english => 'Tiếng Anh';
+  String get startCapture => 'Bắt đầu chụp';
 
   @override
-  String get vietnamese => 'Tiếng Việt';
+  String get studentCode => 'Mã học sinh';
 
   @override
-  String get theme => 'Giao diện';
-
-  @override
-  String get light => 'Sáng';
-
-  @override
-  String get dark => 'Tối';
-
-  @override
-  String get system => 'Hệ thống';
-
-  @override
-  String get about => 'Giới thiệu';
-
-  @override
-  String get version => 'Phiên bản';
-
-  @override
-  String get contact => 'Liên hệ';
-
-  @override
-  String get help => 'Trợ giúp';
-
-  @override
-  String get privacyPolicy => 'Chính sách Bảo mật';
-
-  @override
-  String get termsOfService => 'Điều khoản Sử dụng';
-
-  @override
-  String get viewDetails => 'Xem Chi tiết';
-
-  @override
-  String get viewAttendance => 'Xem Điểm danh';
+  String studentCount(int count) {
+    return '$count học sinh';
+  }
 
   @override
   String get studentDetails => 'Chi tiết Học sinh';
 
   @override
-  String get close => 'Đóng';
+  String get students => 'Học sinh';
 
   @override
-  String get editFunctionalityComingSoon => 'Tính năng sửa sẽ sớm có!';
+  String get switchCamera => 'Đổi camera';
 
   @override
-  String get attendanceViewComingSoon => 'Xem điểm danh sẽ sớm có!';
+  String get syncNow => 'Đồng bộ ngay';
 
   @override
-  String get deleteStudent => 'Xóa Học sinh';
+  String get system => 'Hệ thống';
 
   @override
-  String areYouSureYouWantToDeleteStudent(String studentName) {
-    return 'Bạn có chắc chắn muốn xóa $studentName? Hành động này không thể hoàn tác.';
+  String get takeAttendance => 'Điểm danh';
+
+  @override
+  String get teacher => 'Giáo viên';
+
+  @override
+  String teachersOf(String name) {
+    return 'Giáo viên lớp $name';
   }
 
   @override
-  String errorDeletingStudent(String error) {
-    return 'Lỗi khi xóa học sinh: $error';
-  }
+  String get theme => 'Giao diện';
+
+  @override
+  String get totalStudents => 'Tổng số Học sinh';
+
+  @override
+  String get username => 'Tên đăng nhập';
 }

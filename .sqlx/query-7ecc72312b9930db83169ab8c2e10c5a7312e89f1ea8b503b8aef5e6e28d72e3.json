@@ -1,0 +1,82 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select s.id as student_id, s.code, s.full_name,\n            count(*) filter (where a.status = 'present') as \"present!\",\n            count(*) filter (where a.status = 'late') as \"late!\",\n            count(*) filter (where a.status = 'absent') as \"absent!\",\n            count(*) filter (where a.status = 'excused') as \"excused!\"\n         from students s\n         left join attendance a on a.student_id = s.id and a.class_id = $1\n            and a.date between $2 and $3\n         where s.class_id = $1 and s.deleted_at is null\n         group by s.id order by s.code",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "student_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "code"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "full_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "full_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "present!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "late!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "absent!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "excused!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Date"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "7ecc72312b9930db83169ab8c2e10c5a7312e89f1ea8b503b8aef5e6e28d72e3"
+}

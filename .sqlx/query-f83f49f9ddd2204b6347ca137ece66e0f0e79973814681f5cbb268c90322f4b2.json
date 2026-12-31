@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from refresh_tokens where user_id = $1 and expires_at < now()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f83f49f9ddd2204b6347ca137ece66e0f0e79973814681f5cbb268c90322f4b2"
+}

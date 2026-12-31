@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update face_templates set updated_at = now()\n         where student_id = $1 and sealed_embedding is not null",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "f2b3e240b7929eabc023e84db2abf7dd06fc47f98b45cefb7b03022d60e99e89"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into refresh_tokens (token_hash, family_id, user_id, expires_at)\n         values ($1, $2, $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Bytea",
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e7bfee413eefff8ae1ed2b8e124d91d69edfd1595457ba6b1e1d2fb324bedece"
+}

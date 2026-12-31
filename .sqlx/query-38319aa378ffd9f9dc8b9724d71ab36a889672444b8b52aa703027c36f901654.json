@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id as \"id!\", code as \"code!\", full_name as \"full_name!\",\n            class_id as \"class_id!\", removed as \"removed!\", version as \"version!\"\n         from (\n            select id, code, full_name, class_id, deleted_at is not null as removed, version\n            from students\n            where version > $1 and class_id = any($2) and ($1 > 0 or deleted_at is null)\n            union all\n            select s.id, '', '', d.class_id, true, d.version\n            from student_departures d join students s on s.id = d.student_id\n            where d.version > $1 and $1 > 0 and d.class_id = any($2)\n                and s.class_id <> all($2)\n         ) changes order by version limit $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "code!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "full_name!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "class_id!",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "removed!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "version!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int8",
+        "UuidArray",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "38319aa378ffd9f9dc8b9724d71ab36a889672444b8b52aa703027c36f901654"
+}

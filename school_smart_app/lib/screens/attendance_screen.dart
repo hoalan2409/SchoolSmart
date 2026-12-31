@@ -1,434 +1,184 @@
 import 'package:flutter/material.dart';
-import '../models/student.dart';
-import '../models/attendance.dart';
-import '../models/grade.dart'; // Add Grade model import
-import '../services/api_service.dart';
-import '../l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class AttendanceScreen extends StatefulWidget {
-  const AttendanceScreen({Key? key}) : super(key: key);
-  
+import '../data/database.dart';
+import '../providers.dart';
+import '../widgets/class_picker.dart';
+import '../widgets/common.dart';
+import 'face_attendance_screen.dart';
+
+class AttendanceScreen extends ConsumerStatefulWidget {
+  const AttendanceScreen({super.key});
+
   @override
-  _AttendanceScreenState createState() => _AttendanceScreenState();
+  ConsumerState<AttendanceScreen> createState() => _AttendanceScreenState();
 }
 
-class _AttendanceScreenState extends State<AttendanceScreen> {
-  String? _selectedGrade;
-  DateTime _selectedDate = DateTime.now();
-  List<Student> _filteredStudents = [];
-  bool _isLoading = false;
-  String? _error;
+class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
+  String? _classId;
+  DateTime _day = DateTime.now();
 
-  // Replace hardcoded grades with dynamic list from database
-  List<Grade> _availableGrades = [];
-  bool _isLoadingGrades = true;
-  
-  // Real data from API
-  List<Student> _students = [];
-  
-  final Map<int, bool> _attendanceMap = {};
-  
-  @override
-  void initState() {
-    super.initState();
-    _loadGrades(); // Load grades first
-    _loadStudents();
-  }
-  
-  // Load grades from database
-  Future<void> _loadGrades() async {
-    try {
-      setState(() {
-        _isLoadingGrades = true;
-      });
-      
-      final grades = await ApiService.getGrades(activeOnly: true);
-      setState(() {
-        _availableGrades = grades;
-        _isLoadingGrades = false;
-        // Set default selection to first grade if available
-        if (grades.isNotEmpty) {
-          _selectedGrade = grades.first.name;
-        }
-      });
-    } catch (e) {
-      setState(() {
-        _isLoadingGrades = false;
-        _error = 'Failed to load grades: $e';
-      });
-    }
-  }
-  
-  void _initializeAttendance() {
-    _attendanceMap.clear();
-    for (var student in _filteredStudents) {
-      _attendanceMap[student.id] = true; // Default to present
-    }
-  }
-
-  Future<void> _loadStudents() async {
-    setState(() {
-      _isLoading = true;
-      _error = null;
-    });
-
-    try {
-      final students = await ApiService.getStudents();
-      setState(() {
-        _students = students;
-        _filteredStudents = List.from(students);
-        _isLoading = false;
-      });
-      _initializeAttendance();
-    } catch (e) {
-      setState(() {
-        _error = e.toString();
-        _isLoading = false;
-      });
-      
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('Error loading students: $e'),
-            backgroundColor: Colors.red,
-          ),
+  Future<void> _mark(Iterable<RosterEntry> entries, String status) async {
+    final database = await ref.read(databaseProvider.future);
+    await database.transaction(() async {
+      for (final entry in entries) {
+        await database.mark(
+          studentId: entry.student.id,
+          day: _day,
+          status: status,
+          method: 'manual',
         );
       }
-    }
+    });
+    await ref.read(syncProvider.notifier).run();
   }
 
-  void _filterStudents() {
-    setState(() {
-      _filteredStudents = _students.where((student) {
-        bool gradeMatch = _selectedGrade == null || student.grade == _selectedGrade;
-        return gradeMatch;
-      }).toList();
-      _initializeAttendance();
-    });
+  Future<void> _pickDay() async {
+    final now = DateTime.now();
+    final day = await showDatePicker(
+      context: context,
+      initialDate: _day,
+      firstDate: now.subtract(const Duration(days: 44)),
+      lastDate: now,
+    );
+    if (day != null) setState(() => _day = day);
   }
 
-  void _onGradeChanged(String? newGrade) {
-    setState(() {
-      _selectedGrade = newGrade;
-      _filterStudents();
-    });
-  }
-
-  void _onDateChanged(DateTime newDate) {
-    setState(() {
-      _selectedDate = newDate;
-      _filterStudents();
-    });
-  }
-  
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(AppLocalizations.of(context)!.attendanceManagement),
-      ),
-      body: Column(
-        children: [
-          // Filters
-          _buildFilters(),
-          
-          // Attendance Summary
-          _buildAttendanceSummary(),
-          
-          // Students List
-          Expanded(
-            child: _buildStudentsList(),
-          ),
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildFilters() {
-    return Container(
-      padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.grey[50],
-        border: Border(bottom: BorderSide(color: Colors.grey[300]!)),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: DropdownButtonFormField<String>(
-              value: _selectedGrade,
-              decoration: InputDecoration(
-                labelText: AppLocalizations.of(context)!.grade,
-                border: OutlineInputBorder(),
-                contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-              ),
-              items: _availableGrades.map((Grade grade) {
-                return DropdownMenuItem<String>(
-                  value: grade.name,
-                  child: Text(grade.name),
-                );
-              }).toList(),
-              onChanged: _onGradeChanged,
-            ),
-          ),
-          SizedBox(width: 16),
-          Expanded(
-            child: InkWell(
-              onTap: () async {
-                final date = await showDatePicker(
-                  context: context,
-                  initialDate: _selectedDate,
-                  firstDate: DateTime(2020),
-                  lastDate: DateTime(2030),
-                );
-                if (date != null) {
-                  _onDateChanged(date);
-                }
-              },
-              child: InputDecorator(
-                decoration: InputDecoration(
-                  labelText: AppLocalizations.of(context)!.selectDate,
-                  border: OutlineInputBorder(),
-                  contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                ),
-                child: Text(
-                  '${_selectedDate.day}/${_selectedDate.month}/${_selectedDate.year}',
-                  style: TextStyle(fontSize: 16),
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildAttendanceSummary() {
-    final totalStudents = _filteredStudents.length;
-    final presentCount = _attendanceMap.values.where((isPresent) => isPresent).length;
-    final absentCount = totalStudents - presentCount;
-    final attendanceRate = totalStudents > 0 ? (presentCount / totalStudents * 100).toStringAsFixed(1) : '0.0';
-    
-    return Container(
-      padding: EdgeInsets.all(16),
-      margin: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.blue[50],
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.blue[200]!),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            AppLocalizations.of(context)!.attendanceSummary,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Colors.blue[800],
-            ),
-          ),
-          SizedBox(height: 16),
-          Row(
-            children: [
-              Expanded(
-                child: _buildSummaryItem(
-                  AppLocalizations.of(context)!.totalStudents,
-                  totalStudents.toString(),
-                  Icons.people,
-                  Colors.blue,
-                ),
-              ),
-              Expanded(
-                child: _buildSummaryItem(
-                  AppLocalizations.of(context)!.presentCount,
-                  presentCount.toString(),
-                  Icons.check_circle,
-                  Colors.green,
-                ),
-              ),
-              Expanded(
-                child: _buildSummaryItem(
-                  AppLocalizations.of(context)!.absentCount,
-                  absentCount.toString(),
-                  Icons.cancel,
-                  Colors.red,
-                ),
-              ),
-              Expanded(
-                child: _buildSummaryItem(
-                  AppLocalizations.of(context)!.attendanceRate,
-                  '$attendanceRate%',
-                  Icons.trending_up,
-                  Colors.orange,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-  
-  Widget _buildSummaryItem(String label, String value, IconData icon, Color color) {
-    return Column(
-      children: [
-        Icon(icon, color: color, size: 32),
-        SizedBox(height: 8),
-        Text(
-          value,
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        ),
-        Text(
-          label,
-          style: TextStyle(
-            fontSize: 12,
-            color: Colors.grey[600],
-          ),
-          textAlign: TextAlign.center,
-        ),
-      ],
-    );
-  }
-  
-  Widget _buildStudentsList() {
-    if (_isLoading) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+    final l10n = context.l10n;
+    final isToday = dayKey(_day) == dayKey(DateTime.now());
+    return AsyncBody(
+      value: ref.watch(classesProvider),
+      builder: (classes) {
+        if (classes.isEmpty) return Center(child: Text(l10n.noClasses));
+        final classId = classes.any((c) => c.id == _classId)
+            ? _classId!
+            : classes.first.id;
+        final roster = ref.watch(
+          rosterProvider((classId: classId, day: dayKey(_day))),
+        );
+        return Column(
           children: [
-            CircularProgressIndicator(),
-            SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context)!.loadingStudents,
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[600],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (_error != null) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.error_outline, size: 64, color: Colors.red[400]),
-            SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context)!.errorLoadingStudents,
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.red[600],
-              ),
-            ),
-            Text(
-              _error!,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[500],
-              ),
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 16),
-            ElevatedButton.icon(
-              onPressed: _loadStudents,
-              icon: Icon(Icons.refresh),
-              label: Text(AppLocalizations.of(context)!.retry),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (_filteredStudents.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.people_outline, size: 64, color: Colors.grey[400]),
-            SizedBox(height: 16),
-            Text(
-              AppLocalizations.of(context)!.noStudentsFound,
-              style: TextStyle(
-                fontSize: 18,
-                color: Colors.grey[600],
-              ),
-            ),
-            Text(
-              AppLocalizations.of(context)!.tryAdjustingSearch,
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey[500],
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-    
-    return ListView.builder(
-      padding: EdgeInsets.all(16),
-      itemCount: _filteredStudents.length,
-      itemBuilder: (context, index) {
-        final student = _filteredStudents[index];
-        final isPresent = _attendanceMap[student.id] ?? true;
-        
-        return Card(
-          margin: EdgeInsets.only(bottom: 8),
-          child: ListTile(
-            leading: CircleAvatar(
-              backgroundColor: Theme.of(context).primaryColor.withOpacity(0.1),
-              child: Text(
-                student.name.split(' ').last[0].toUpperCase(),
-                style: TextStyle(
-                  color: Theme.of(context).primaryColor,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-            title: Text(
-              student.name,
-              style: TextStyle(fontWeight: FontWeight.w500),
-            ),
-            subtitle: Text(
-              '${student.grade}',
-              style: TextStyle(fontSize: 12),
-            ),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Present/Absent Toggle
-                Switch(
-                  value: isPresent,
-                  onChanged: (value) {
-                    setState(() {
-                      _attendanceMap[student.id] = value;
-                    });
-                  },
-                  activeColor: Colors.green,
-                ),
-                SizedBox(width: 8),
-                Text(
-                  isPresent 
-                    ? AppLocalizations.of(context)!.present
-                    : AppLocalizations.of(context)!.absent,
-                  style: TextStyle(
-                    color: isPresent ? Colors.green : Colors.red,
-                    fontWeight: FontWeight.w500,
+            Padding(
+              padding: const EdgeInsets.all(12),
+              child: Row(
+                spacing: 12,
+                children: [
+                  Expanded(
+                    child: ClassPicker(
+                      classes: classes,
+                      selected: classId,
+                      onChanged: (id) => setState(() => _classId = id),
+                    ),
                   ),
-                ),
-              ],
+                  OutlinedButton.icon(
+                    onPressed: _pickDay,
+                    icon: const Icon(Icons.calendar_today),
+                    label: Text('${_day.day}/${_day.month}'),
+                  ),
+                ],
+              ),
             ),
-          ),
+            Expanded(
+              child: AsyncBody(
+                value: roster,
+                builder: (entries) {
+                  if (entries.isEmpty) {
+                    return Center(child: Text(l10n.noStudentsFound));
+                  }
+                  final unmarked = entries.where((e) => e.attendance == null);
+                  return Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(
+                          spacing: 12,
+                          children: [
+                            if (isToday)
+                              Expanded(
+                                child: FilledButton.icon(
+                                  onPressed: () => context.open<void>(
+                                    FaceAttendanceScreen(classId: classId),
+                                  ),
+                                  icon: const Icon(Icons.face),
+                                  label: Text(l10n.scanFaces),
+                                ),
+                              ),
+                            Expanded(
+                              child: OutlinedButton(
+                                onPressed: unmarked.isEmpty
+                                    ? null
+                                    : () => _mark(unmarked.toList(), 'absent'),
+                                child: Text(l10n.markRestAbsent),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Expanded(
+                        child: ListView.builder(
+                          itemCount: entries.length,
+                          itemBuilder: (_, index) => _RosterTile(
+                            entry: entries[index],
+                            onMark: (status) => _mark([entries[index]], status),
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ],
         );
       },
+    );
+  }
+}
+
+class _RosterTile extends StatelessWidget {
+  const _RosterTile({required this.entry, required this.onMark});
+
+  final RosterEntry entry;
+  final ValueChanged<String> onMark;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final attendance = entry.attendance;
+    return ListTile(
+      leading: Icon(
+        attendance?.method == 'face' ? Icons.face : Icons.person,
+        color: statusColor(attendance?.status),
+      ),
+      title: Text(entry.student.fullName),
+      subtitle: Text(
+        attendance?.rejected ?? false
+            ? '${entry.student.code} · ${l10n.rejectedByServer}'
+            : entry.student.code,
+      ),
+      trailing: PopupMenuButton<String>(
+        onSelected: onMark,
+        itemBuilder: (_) => [
+          for (final status in ['present', 'late', 'absent', 'excused'])
+            PopupMenuItem(
+              value: status,
+              child: Text(statusLabel(l10n, status)),
+            ),
+        ],
+        child: Chip(
+          label: Text(
+            attendance == null
+                ? l10n.notMarked
+                : statusLabel(l10n, attendance.status),
+          ),
+          side: BorderSide(color: statusColor(attendance?.status)),
+          avatar: attendance?.pending ?? false
+              ? const Icon(Icons.cloud_upload, size: 16)
+              : null,
+        ),
+      ),
     );
   }
 }

@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  RUST_VERSION: 1.101.0
+  FLUTTER_VERSION: 3.47.4
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: schoolsmart
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      SQLX_OFFLINE: "true"
+      DATABASE_URL: postgres://postgres:test@127.0.0.1:5432/schoolsmart
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install $RUST_VERSION --profile minimal -c clippy,rustfmt && rustup default $RUST_VERSION
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: rust-${{ env.RUST_VERSION }}-${{ hashFiles('Cargo.lock') }}
+      - run: cargo fmt --all --check
+      - run: cargo clippy --workspace --all-targets --locked
+      - run: cargo test --workspace --locked
+
+  app:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: school_smart_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: python3 ../scripts/fetch_models.py
+      - run: rustup toolchain install $RUST_VERSION --profile minimal
+      - run: cargo build --release --locked -p face_bridge
+        working-directory: .
+      - run: flutter pub get --enforce-lockfile
+      - run: dart format --set-exit-if-changed lib test hook
+      - run: flutter analyze
+      - run: flutter test
+        env:
+          FACE_BRIDGE_LIB: ${{ github.workspace }}/target/release/libface_bridge.so
+
+  android:
+    runs-on: ubuntu-latest
+    needs: [rust, app]
+    defaults:
+      run:
+        working-directory: school_smart_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: python3 ../scripts/fetch_models.py
+      - run: flutter build apk --release --split-per-abi --dart-define=API_BASE_URL=https://api.example.invalid
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-debug-signed
+          path: school_smart_app/build/app/outputs/flutter-apk/*.apk

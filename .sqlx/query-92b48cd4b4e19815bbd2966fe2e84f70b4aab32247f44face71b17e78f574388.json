@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update students set consent_guardian = null, consent_at = null, consent_recorded_by = null\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92b48cd4b4e19815bbd2966fe2e84f70b4aab32247f44face71b17e78f574388"
+}

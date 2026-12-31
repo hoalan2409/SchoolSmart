@@ -1,5 +1,10 @@
 # Flutter App - .gitignore
 
+# ===== FACE MODELS =====
+
+# Downloaded by scripts/fetch_models.py
+assets/models/*.onnx
+
 # ===== FLUTTER/DART =====
 
 # Flutter/Dart/Pub related
@@ -112,9 +117,6 @@ app.*.map.json
 
 # Generated files
 **/generated_plugin_registrant.*
-
-# Flutter analysis
-analysis_options.yaml
 
 # Flutter coverage
 coverage/

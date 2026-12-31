@@ -1,0 +1,26 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select last_value as \"last!\" from change_seq",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "change_seq",
+            "name": "last_value"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "c7f959d2eb9ecff44280c9910efc7e42f2edbde48e1239b6aa00334710a01125"
+}

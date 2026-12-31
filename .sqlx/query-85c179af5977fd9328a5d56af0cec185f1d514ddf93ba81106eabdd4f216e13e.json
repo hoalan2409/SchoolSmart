@@ -1,0 +1,40 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update classes set last_student_number = last_student_number + 1\n         where id = $1 and is_active returning name, last_student_number",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "classes",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "last_student_number",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "classes",
+            "name": "last_student_number"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "85c179af5977fd9328a5d56af0cec185f1d514ddf93ba81106eabdd4f216e13e"
+}

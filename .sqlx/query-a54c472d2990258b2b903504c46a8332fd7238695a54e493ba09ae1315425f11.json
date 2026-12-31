@@ -1,0 +1,60 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select c.id, c.name, c.is_active,\n                (select count(*) from students s\n                 where s.class_id = c.id and s.deleted_at is null) as \"student_count!\"\n             from classes c\n             where $1 or c.id in (select class_id from class_teachers where user_id = $2)\n             order by c.name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "classes",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "classes",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "is_active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "classes",
+            "name": "is_active"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "student_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "a54c472d2990258b2b903504c46a8332fd7238695a54e493ba09ae1315425f11"
+}

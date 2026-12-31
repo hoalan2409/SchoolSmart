@@ -1,0 +1,22 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into attendance as a (student_id, date, class_id, status, method,\n                        similarity, captured_at, recorded_by, device_id)\n                     values ($1, $2, $3, $4, $5, $6, least($7, now()), $8, $9)\n                     on conflict (student_id, date) do update set\n                        class_id = excluded.class_id, status = excluded.status,\n                        method = excluded.method, similarity = excluded.similarity,\n                        captured_at = excluded.captured_at, recorded_by = excluded.recorded_by,\n                        device_id = excluded.device_id\n                     where excluded.captured_at > a.captured_at",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Date",
+        "Uuid",
+        "Text",
+        "Text",
+        "Float4",
+        "Timestamptz",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "4000972631235ee66f84491f11ad604d8eee97c7e20052e6f0486c1454bd53e4"
+}

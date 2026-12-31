@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select class_id from students s\n             where s.id = $1 and s.deleted_at is null and ($2 or s.class_id in (\n                select class_id from class_teachers where user_id = $3))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "class_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "class_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bool",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "fac563df9223a264e3d758d2c5c64ebd8fe622aa51e3549f8dfe98b3ef211751"
+}

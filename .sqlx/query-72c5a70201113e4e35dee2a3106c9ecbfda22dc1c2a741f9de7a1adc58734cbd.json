@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select family_id from refresh_tokens where token_hash = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "family_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "refresh_tokens",
+            "name": "family_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bytea"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "72c5a70201113e4e35dee2a3106c9ecbfda22dc1c2a741f9de7a1adc58734cbd"
+}

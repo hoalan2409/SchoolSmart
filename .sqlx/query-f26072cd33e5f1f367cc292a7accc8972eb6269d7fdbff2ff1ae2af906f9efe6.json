@@ -1,0 +1,184 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, code, full_name, class_id, date_of_birth, email, phone, address,\n                parent_name, parent_phone, parent_email, consent_guardian, consent_at,\n                (select count(*) from face_templates f\n                 where f.student_id = s.id and f.sealed_embedding is not null) as \"face_count!\"\n             from students s\n             where deleted_at is null\n                and ($1 or class_id in (select class_id from class_teachers where user_id = $2))\n                and ($3::uuid is null or class_id = $3)\n                and ($4::text is null or strpos(lower(full_name), $4) > 0\n                     or strpos(lower(code), $4) > 0)\n                and ($5::uuid is null or id > $5)\n             order by id limit $6",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "code"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "full_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "full_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "class_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "class_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "date_of_birth",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "date_of_birth"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "phone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "phone"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "address"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "parent_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "parent_name"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "parent_phone",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "parent_phone"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "parent_email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "parent_email"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "consent_guardian",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "consent_guardian"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "consent_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "students",
+            "name": "consent_at"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "face_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Bool",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "f26072cd33e5f1f367cc292a7accc8972eb6269d7fdbff2ff1ae2af906f9efe6"
+}

@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update students set full_name = $2, class_id = $3, date_of_birth = $4, email = $5,\n            phone = $6, address = $7, parent_name = $8, parent_phone = $9, parent_email = $10\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid",
+        "Date",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ea1a867bf8b53c852d30286343325f0cb0d5736525a26e15af0df417031af33"
+}

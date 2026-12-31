@@ -63,7 +63,7 @@ import 'app_localizations_vi.dart';
 /// property.
 abstract class AppLocalizations {
   AppLocalizations(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -86,47 +86,35 @@ abstract class AppLocalizations {
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('vi')
+    Locale('vi'),
   ];
 
-  /// No description provided for @appTitle.
+  /// No description provided for @absent.
   ///
   /// In en, this message translates to:
-  /// **'SchoolSmart'**
-  String get appTitle;
+  /// **'Absent'**
+  String get absent;
 
-  /// No description provided for @studentsManagement.
+  /// No description provided for @accountHint.
   ///
   /// In en, this message translates to:
-  /// **'Students Management'**
-  String get studentsManagement;
+  /// **'Accounts are created by your school administrator.'**
+  String get accountHint;
 
-  /// No description provided for @attendanceManagement.
+  /// No description provided for @activate.
   ///
   /// In en, this message translates to:
-  /// **'Attendance Management'**
-  String get attendanceManagement;
-
-  /// No description provided for @gradesManagement.
-  ///
-  /// In en, this message translates to:
-  /// **'Grades Management'**
-  String get gradesManagement;
-
-  /// No description provided for @addNewStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Add New Student'**
-  String get addNewStudent;
+  /// **'Activate'**
+  String get activate;
 
   /// No description provided for @addNewGrade.
   ///
@@ -134,53 +122,17 @@ abstract class AppLocalizations {
   /// **'Add New Grade'**
   String get addNewGrade;
 
-  /// No description provided for @searchStudents.
+  /// No description provided for @addNewStudent.
   ///
   /// In en, this message translates to:
-  /// **'Search students by name or email...'**
-  String get searchStudents;
+  /// **'Add New Student'**
+  String get addNewStudent;
 
-  /// No description provided for @searchGrades.
+  /// No description provided for @addUser.
   ///
   /// In en, this message translates to:
-  /// **'Search grades...'**
-  String get searchGrades;
-
-  /// No description provided for @grade.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade'**
-  String get grade;
-
-  /// No description provided for @allGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'All Grades'**
-  String get allGrades;
-
-  /// No description provided for @name.
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get name;
-
-  /// No description provided for @email.
-  ///
-  /// In en, this message translates to:
-  /// **'Email'**
-  String get email;
-
-  /// No description provided for @phoneNumber.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone Number'**
-  String get phoneNumber;
-
-  /// No description provided for @phone.
-  ///
-  /// In en, this message translates to:
-  /// **'Phone'**
-  String get phone;
+  /// **'Add teacher'**
+  String get addUser;
 
   /// No description provided for @address.
   ///
@@ -188,11 +140,461 @@ abstract class AppLocalizations {
   /// **'Address'**
   String get address;
 
+  /// No description provided for @admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Administrator'**
+  String get admin;
+
+  /// No description provided for @allGrades.
+  ///
+  /// In en, this message translates to:
+  /// **'All Grades'**
+  String get allGrades;
+
+  /// No description provided for @alreadyMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is already marked'**
+  String alreadyMarked(String name);
+
+  /// No description provided for @appTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SchoolSmart'**
+  String get appTitle;
+
+  /// No description provided for @archive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get archive;
+
+  /// No description provided for @areYouSureYouWantToDeleteStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {studentName}? This action cannot be undone.'**
+  String areYouSureYouWantToDeleteStudent(String studentName);
+
+  /// No description provided for @attendance.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance'**
+  String get attendance;
+
+  /// No description provided for @attendanceRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Attendance Rate'**
+  String get attendanceRate;
+
+  /// No description provided for @cameraDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is denied. Enable it in system settings.'**
+  String get cameraDenied;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is unavailable.'**
+  String get cameraUnavailable;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @captureAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Capture again'**
+  String get captureAgain;
+
+  /// No description provided for @captureHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Good. Turn your head slightly.'**
+  String get captureHint;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change password'**
+  String get changePassword;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @consentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The app stores a numeric template of the face, not photos. It is encrypted, used only for attendance, and can be erased at any time.'**
+  String get consentBody;
+
+  /// No description provided for @consentConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The guardian has agreed to face recognition for this student.'**
+  String get consentConfirm;
+
+  /// No description provided for @consentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian consent'**
+  String get consentTitle;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current password'**
+  String get currentPassword;
+
+  /// No description provided for @dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get dark;
+
   /// No description provided for @dateOfBirth.
   ///
   /// In en, this message translates to:
   /// **'Date of Birth'**
   String get dateOfBirth;
+
+  /// No description provided for @daysRecorded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days recorded'**
+  String daysRecorded(int count);
+
+  /// No description provided for @deactivate.
+  ///
+  /// In en, this message translates to:
+  /// **'Deactivate'**
+  String get deactivate;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteStudent.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Student'**
+  String get deleteStudent;
+
+  /// No description provided for @edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get edit;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @enrollAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll again'**
+  String get enrollAgain;
+
+  /// No description provided for @enrollFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Enroll face'**
+  String get enrollFace;
+
+  /// No description provided for @eraseFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase face data'**
+  String get eraseFace;
+
+  /// No description provided for @eraseFaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The face templates and consent will be erased from the server and from devices at their next sync.'**
+  String get eraseFaceMessage;
+
+  /// No description provided for @errorBadCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect username or password.'**
+  String get errorBadCredentials;
+
+  /// No description provided for @errorNoAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Not found, or you do not have access.'**
+  String get errorNoAccess;
+
+  /// No description provided for @errorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection to the server.'**
+  String get errorOffline;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended. Please sign in again.'**
+  String get errorSessionExpired;
+
+  /// No description provided for @errorTooManyAttempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Try again in 15 minutes.'**
+  String get errorTooManyAttempts;
+
+  /// No description provided for @errorUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get errorUnexpected;
+
+  /// No description provided for @excused.
+  ///
+  /// In en, this message translates to:
+  /// **'Excused'**
+  String get excused;
+
+  /// No description provided for @faceBright.
+  ///
+  /// In en, this message translates to:
+  /// **'Too bright'**
+  String get faceBright;
+
+  /// No description provided for @faceCloser.
+  ///
+  /// In en, this message translates to:
+  /// **'Move closer'**
+  String get faceCloser;
+
+  /// No description provided for @faceConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get faceConfirmed;
+
+  /// No description provided for @faceDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dark'**
+  String get faceDark;
+
+  /// No description provided for @faceEngineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Face recognition could not start.'**
+  String get faceEngineFailed;
+
+  /// No description provided for @faceEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'Face enrolled. Consent given by {guardian}.'**
+  String faceEnrolled(String guardian);
+
+  /// No description provided for @faceMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'One person at a time'**
+  String get faceMultiple;
+
+  /// No description provided for @faceNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Look at the camera'**
+  String get faceNone;
+
+  /// No description provided for @faceNotEnrolled.
+  ///
+  /// In en, this message translates to:
+  /// **'No face enrolled.'**
+  String get faceNotEnrolled;
+
+  /// No description provided for @faceNotLive.
+  ///
+  /// In en, this message translates to:
+  /// **'A live face is required'**
+  String get faceNotLive;
+
+  /// No description provided for @faceStill.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold still'**
+  String get faceStill;
+
+  /// No description provided for @faceStraight.
+  ///
+  /// In en, this message translates to:
+  /// **'Look straight ahead'**
+  String get faceStraight;
+
+  /// No description provided for @faceUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not recognized'**
+  String get faceUnknown;
+
+  /// No description provided for @faceVerifying.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying…'**
+  String get faceVerifying;
+
+  /// No description provided for @grade.
+  ///
+  /// In en, this message translates to:
+  /// **'Grade'**
+  String get grade;
+
+  /// No description provided for @greeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String greeting(String name);
+
+  /// No description provided for @guardianName.
+  ///
+  /// In en, this message translates to:
+  /// **'Guardian name'**
+  String get guardianName;
+
+  /// No description provided for @inactive.
+  ///
+  /// In en, this message translates to:
+  /// **'Inactive'**
+  String get inactive;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String lastSynced(DateTime time);
+
+  /// No description provided for @late.
+  ///
+  /// In en, this message translates to:
+  /// **'Late'**
+  String get late;
+
+  /// No description provided for @light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get light;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Logout'**
+  String get logout;
+
+  /// No description provided for @logoutMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Data on this device will be erased.'**
+  String get logoutMessage;
+
+  /// No description provided for @logoutUnsent.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} records have not been sent and will be lost.'**
+  String logoutUnsent(int count);
+
+  /// No description provided for @manageClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage classes'**
+  String get manageClasses;
+
+  /// No description provided for @manageUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage accounts'**
+  String get manageUsers;
+
+  /// No description provided for @markRestAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the rest absent'**
+  String get markRestAbsent;
+
+  /// No description provided for @markedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {status}'**
+  String markedAs(String name, String status);
+
+  /// No description provided for @name.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get name;
+
+  /// No description provided for @neverSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get neverSynced;
+
+  /// No description provided for @newPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New password (at least 10 characters)'**
+  String get newPassword;
+
+  /// No description provided for @noClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes assigned to you yet.'**
+  String get noClasses;
+
+  /// No description provided for @noEnrolledFaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No student in this class has an enrolled face.'**
+  String get noEnrolledFaces;
+
+  /// No description provided for @noStudentsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No students found'**
+  String get noStudentsFound;
+
+  /// No description provided for @notMarked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not marked'**
+  String get notMarked;
+
+  /// No description provided for @overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get overview;
+
+  /// No description provided for @parentEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent Email'**
+  String get parentEmail;
 
   /// No description provided for @parentName.
   ///
@@ -206,257 +608,17 @@ abstract class AppLocalizations {
   /// **'Parent Phone'**
   String get parentPhone;
 
-  /// No description provided for @parentEmail.
+  /// No description provided for @password.
   ///
   /// In en, this message translates to:
-  /// **'Parent Email'**
-  String get parentEmail;
+  /// **'Password'**
+  String get password;
 
-  /// No description provided for @studentCode.
+  /// No description provided for @phone.
   ///
   /// In en, this message translates to:
-  /// **'Student Code'**
-  String get studentCode;
-
-  /// No description provided for @status.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get status;
-
-  /// No description provided for @active.
-  ///
-  /// In en, this message translates to:
-  /// **'Active'**
-  String get active;
-
-  /// No description provided for @inactive.
-  ///
-  /// In en, this message translates to:
-  /// **'Inactive'**
-  String get inactive;
-
-  /// No description provided for @created.
-  ///
-  /// In en, this message translates to:
-  /// **'Created'**
-  String get created;
-
-  /// No description provided for @createdAt.
-  ///
-  /// In en, this message translates to:
-  /// **'Created'**
-  String get createdAt;
-
-  /// No description provided for @updated.
-  ///
-  /// In en, this message translates to:
-  /// **'Updated'**
-  String get updated;
-
-  /// No description provided for @actions.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get actions;
-
-  /// No description provided for @edit.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit'**
-  String get edit;
-
-  /// No description provided for @delete.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
-
-  /// No description provided for @save.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
-
-  /// No description provided for @cancel.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
-
-  /// No description provided for @confirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm'**
-  String get confirm;
-
-  /// No description provided for @yes.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes'**
-  String get yes;
-
-  /// No description provided for @no.
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get no;
-
-  /// No description provided for @loading.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading...'**
-  String get loading;
-
-  /// No description provided for @loadingStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading students...'**
-  String get loadingStudents;
-
-  /// No description provided for @loadingGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Loading grades...'**
-  String get loadingGrades;
-
-  /// No description provided for @noStudentsFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No students found'**
-  String get noStudentsFound;
-
-  /// No description provided for @noGradesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'No grades found'**
-  String get noGradesFound;
-
-  /// No description provided for @tryAdjustingSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Try adjusting your search or filters'**
-  String get tryAdjustingSearch;
-
-  /// No description provided for @addFirstStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Add First Student'**
-  String get addFirstStudent;
-
-  /// No description provided for @addFirstGrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Add First Grade'**
-  String get addFirstGrade;
-
-  /// No description provided for @studentsFound.
-  ///
-  /// In en, this message translates to:
-  /// **'students found'**
-  String get studentsFound;
-
-  /// No description provided for @gradesFound.
-  ///
-  /// In en, this message translates to:
-  /// **'grades found'**
-  String get gradesFound;
-
-  /// No description provided for @refresh.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh'**
-  String get refresh;
-
-  /// No description provided for @retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Retry'**
-  String get retry;
-
-  /// No description provided for @error.
-  ///
-  /// In en, this message translates to:
-  /// **'Error'**
-  String get error;
-
-  /// No description provided for @errorLoadingStudents.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading students'**
-  String get errorLoadingStudents;
-
-  /// No description provided for @errorLoadingGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading grades'**
-  String get errorLoadingGrades;
-
-  /// No description provided for @failedToLoadGrades.
-  ///
-  /// In en, this message translates to:
-  /// **'Failed to load grades'**
-  String get failedToLoadGrades;
-
-  /// No description provided for @studentAddedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Student added successfully!'**
-  String get studentAddedSuccessfully;
-
-  /// No description provided for @studentUpdatedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Student updated successfully!'**
-  String get studentUpdatedSuccessfully;
-
-  /// No description provided for @studentDeletedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Student deleted successfully!'**
-  String get studentDeletedSuccessfully;
-
-  /// No description provided for @gradeAddedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade added successfully!'**
-  String get gradeAddedSuccessfully;
-
-  /// No description provided for @gradeUpdatedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade updated successfully!'**
-  String get gradeUpdatedSuccessfully;
-
-  /// No description provided for @gradeDeletedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Grade deleted successfully!'**
-  String get gradeDeletedSuccessfully;
-
-  /// No description provided for @areYouSureDeleteStudent.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete this student?'**
-  String get areYouSureDeleteStudent;
-
-  /// No description provided for @areYouSureDeleteGrade.
-  ///
-  /// In en, this message translates to:
-  /// **'Are you sure you want to delete this grade?'**
-  String get areYouSureDeleteGrade;
-
-  /// No description provided for @thisActionCannotBeUndone.
-  ///
-  /// In en, this message translates to:
-  /// **'This action cannot be undone.'**
-  String get thisActionCannotBeUndone;
-
-  /// No description provided for @attendance.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance'**
-  String get attendance;
+  /// **'Phone'**
+  String get phone;
 
   /// No description provided for @present.
   ///
@@ -464,155 +626,59 @@ abstract class AppLocalizations {
   /// **'Present'**
   String get present;
 
-  /// No description provided for @absent.
+  /// No description provided for @rejectedByServer.
   ///
   /// In en, this message translates to:
-  /// **'Absent'**
-  String get absent;
+  /// **'rejected by the server'**
+  String get rejectedByServer;
 
-  /// No description provided for @late.
+  /// No description provided for @rejectedRecords.
   ///
   /// In en, this message translates to:
-  /// **'Late'**
-  String get late;
+  /// **'{count} records were rejected by the server'**
+  String rejectedRecords(int count);
 
-  /// No description provided for @attendanceSummary.
+  /// No description provided for @reports.
   ///
   /// In en, this message translates to:
-  /// **'Attendance Summary'**
-  String get attendanceSummary;
+  /// **'Reports'**
+  String get reports;
 
-  /// No description provided for @totalStudents.
+  /// No description provided for @resetPassword.
   ///
   /// In en, this message translates to:
-  /// **'Total Students'**
-  String get totalStudents;
+  /// **'Reset password'**
+  String get resetPassword;
 
-  /// No description provided for @presentCount.
+  /// No description provided for @restore.
   ///
   /// In en, this message translates to:
-  /// **'Present'**
-  String get presentCount;
+  /// **'Restore'**
+  String get restore;
 
-  /// No description provided for @absentCount.
+  /// No description provided for @retry.
   ///
   /// In en, this message translates to:
-  /// **'Absent'**
-  String get absentCount;
+  /// **'Retry'**
+  String get retry;
 
-  /// No description provided for @lateCount.
+  /// No description provided for @save.
   ///
   /// In en, this message translates to:
-  /// **'Late'**
-  String get lateCount;
+  /// **'Save'**
+  String get save;
 
-  /// No description provided for @attendanceRate.
+  /// No description provided for @scanFaces.
   ///
   /// In en, this message translates to:
-  /// **'Attendance Rate'**
-  String get attendanceRate;
+  /// **'Scan faces'**
+  String get scanFaces;
 
-  /// No description provided for @selectDate.
+  /// No description provided for @searchStudents.
   ///
   /// In en, this message translates to:
-  /// **'Select Date'**
-  String get selectDate;
-
-  /// No description provided for @markAllPresent.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark All Present'**
-  String get markAllPresent;
-
-  /// No description provided for @markAllAbsent.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark All Absent'**
-  String get markAllAbsent;
-
-  /// No description provided for @saveAttendance.
-  ///
-  /// In en, this message translates to:
-  /// **'Save Attendance'**
-  String get saveAttendance;
-
-  /// No description provided for @attendanceSavedSuccessfully.
-  ///
-  /// In en, this message translates to:
-  /// **'Attendance saved successfully!'**
-  String get attendanceSavedSuccessfully;
-
-  /// No description provided for @login.
-  ///
-  /// In en, this message translates to:
-  /// **'Login'**
-  String get login;
-
-  /// No description provided for @register.
-  ///
-  /// In en, this message translates to:
-  /// **'Register'**
-  String get register;
-
-  /// No description provided for @username.
-  ///
-  /// In en, this message translates to:
-  /// **'Username'**
-  String get username;
-
-  /// No description provided for @password.
-  ///
-  /// In en, this message translates to:
-  /// **'Password'**
-  String get password;
-
-  /// No description provided for @confirmPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Confirm Password'**
-  String get confirmPassword;
-
-  /// No description provided for @forgotPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot Password?'**
-  String get forgotPassword;
-
-  /// No description provided for @dontHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Don\'t have an account?'**
-  String get dontHaveAccount;
-
-  /// No description provided for @alreadyHaveAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'Already have an account?'**
-  String get alreadyHaveAccount;
-
-  /// No description provided for @signUp.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign Up'**
-  String get signUp;
-
-  /// No description provided for @signIn.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign In'**
-  String get signIn;
-
-  /// No description provided for @logout.
-  ///
-  /// In en, this message translates to:
-  /// **'Logout'**
-  String get logout;
-
-  /// No description provided for @profile.
-  ///
-  /// In en, this message translates to:
-  /// **'Profile'**
-  String get profile;
+  /// **'Search by name or code'**
+  String get searchStudents;
 
   /// No description provided for @settings.
   ///
@@ -620,95 +686,29 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @language.
+  /// No description provided for @signIn.
   ///
   /// In en, this message translates to:
-  /// **'Language'**
-  String get language;
+  /// **'Sign In'**
+  String get signIn;
 
-  /// No description provided for @english.
+  /// No description provided for @startCapture.
   ///
   /// In en, this message translates to:
-  /// **'English'**
-  String get english;
+  /// **'Start capture'**
+  String get startCapture;
 
-  /// No description provided for @vietnamese.
+  /// No description provided for @studentCode.
   ///
   /// In en, this message translates to:
-  /// **'Vietnamese'**
-  String get vietnamese;
+  /// **'Student Code'**
+  String get studentCode;
 
-  /// No description provided for @theme.
+  /// No description provided for @studentCount.
   ///
   /// In en, this message translates to:
-  /// **'Theme'**
-  String get theme;
-
-  /// No description provided for @light.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get light;
-
-  /// No description provided for @dark.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get dark;
-
-  /// No description provided for @system.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get system;
-
-  /// No description provided for @about.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get about;
-
-  /// No description provided for @version.
-  ///
-  /// In en, this message translates to:
-  /// **'Version'**
-  String get version;
-
-  /// No description provided for @contact.
-  ///
-  /// In en, this message translates to:
-  /// **'Contact'**
-  String get contact;
-
-  /// No description provided for @help.
-  ///
-  /// In en, this message translates to:
-  /// **'Help'**
-  String get help;
-
-  /// No description provided for @privacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get privacyPolicy;
-
-  /// No description provided for @termsOfService.
-  ///
-  /// In en, this message translates to:
-  /// **'Terms of Service'**
-  String get termsOfService;
-
-  /// No description provided for @viewDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'View Details'**
-  String get viewDetails;
-
-  /// No description provided for @viewAttendance.
-  ///
-  /// In en, this message translates to:
-  /// **'View Attendance'**
-  String get viewAttendance;
+  /// **'{count} students'**
+  String studentCount(int count);
 
   /// No description provided for @studentDetails.
   ///
@@ -716,41 +716,65 @@ abstract class AppLocalizations {
   /// **'Student Details'**
   String get studentDetails;
 
-  /// No description provided for @close.
+  /// No description provided for @students.
   ///
   /// In en, this message translates to:
-  /// **'Close'**
-  String get close;
+  /// **'Students'**
+  String get students;
 
-  /// No description provided for @editFunctionalityComingSoon.
+  /// No description provided for @switchCamera.
   ///
   /// In en, this message translates to:
-  /// **'Edit functionality coming soon!'**
-  String get editFunctionalityComingSoon;
+  /// **'Switch camera'**
+  String get switchCamera;
 
-  /// No description provided for @attendanceViewComingSoon.
+  /// No description provided for @syncNow.
   ///
   /// In en, this message translates to:
-  /// **'Attendance view coming soon!'**
-  String get attendanceViewComingSoon;
+  /// **'Sync now'**
+  String get syncNow;
 
-  /// No description provided for @deleteStudent.
+  /// No description provided for @system.
   ///
   /// In en, this message translates to:
-  /// **'Delete Student'**
-  String get deleteStudent;
+  /// **'System'**
+  String get system;
 
-  /// No description provided for @areYouSureYouWantToDeleteStudent.
+  /// No description provided for @takeAttendance.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to delete {studentName}? This action cannot be undone.'**
-  String areYouSureYouWantToDeleteStudent(String studentName);
+  /// **'Take attendance'**
+  String get takeAttendance;
 
-  /// No description provided for @errorDeletingStudent.
+  /// No description provided for @teacher.
   ///
   /// In en, this message translates to:
-  /// **'Error deleting student: {error}'**
-  String errorDeletingStudent(String error);
+  /// **'Teacher'**
+  String get teacher;
+
+  /// No description provided for @teachersOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Teachers of {name}'**
+  String teachersOf(String name);
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @totalStudents.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Students'**
+  String get totalStudents;
+
+  /// No description provided for @username.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get username;
 }
 
 class _AppLocalizationsDelegate
@@ -780,8 +804,9 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   }
 
   throw FlutterError(
-      'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

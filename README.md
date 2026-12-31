@@ -1,215 +1,145 @@
-# SchoolSmart - Hệ thống điểm danh thông minh với AI
+# SchoolSmart
 
-## Mô tả dự án
-SchoolSmart là hệ thống điểm danh tự động sử dụng AI nhận diện khuôn mặt để theo dõi sự hiện diện của học sinh. Hệ thống hoạt động cả online và offline, đảm bảo độ chính xác cao và bảo mật dữ liệu.
+Điểm danh học sinh bằng khuôn mặt, chạy trực tiếp trên điện thoại và dùng được khi mất mạng.
 
-## Tính năng chính
-- 🎯 Nhận diện khuôn mặt học sinh tự động
-- 📱 Hỗ trợ cả Android và iOS (Flutter app)
-- 🌐 Hoạt động offline với đồng bộ dữ liệu khi có mạng
-- 🔒 Bảo mật dữ liệu với mã hóa
-- 📊 Báo cáo và thống kê chi tiết
-- ⚡ Xử lý nhanh với AI on-device
+## Kiến trúc
 
-## Kiến trúc hệ thống
-
-### Frontend (Flutter)
-- **Cross-platform**: Android, iOS, Windows, Web
-- **Face Detection**: Camera plugin với AI processing
-- **State Management**: Provider pattern
-- **Local Storage**: SQLite với sqflite
-- **HTTP Client**: Dio cho API calls
-
-### Backend (Python FastAPI)
-- **AI Server**: Face recognition với vector storage
-- **Database**: PostgreSQL với vector storage
-- **API**: RESTful API cho đồng bộ dữ liệu
-- **Authentication**: JWT tokens với refresh mechanism
-
-## Cài đặt và chạy
-
-### Yêu cầu hệ thống
-- Flutter SDK 3.16+
-- Python 3.9+
-- Android Studio / Xcode (cho mobile)
-- PostgreSQL 15+
-
-### Backend Setup (Windows)
-
-#### Requirements Files
-- **`requirements.txt`**: Core packages cần thiết để chạy backend
-- **`requirements-ml.txt`**: ML packages nâng cao (tùy chọn)
-
-**Khuyến nghị**: Bắt đầu với `requirements.txt` trước, sau đó cài ML packages nếu cần.
-
-#### Giải pháp 1 – Cài Visual Studio Build Tools (build từ source)
-
-**Bước 1: Cài Visual Studio Build Tools**
-1. Tải từ: https://visualstudio.microsoft.com/visual-cpp-build-tools/
-2. Trong bước chọn workload:
-   - ✅ **Desktop development with C++**
-   - ✅ **MSVC v143** (hoặc mới nhất)
-   - ✅ **Windows 10/11 SDK**
-   - ✅ **CMake tools for Windows**
-3. **Restart máy**
-
-**Bước 2: Cài đặt Python packages**
-```bash
-# Vào thư mục backend
-cd backend
-
-# Tạo virtual environment
-python -m venv venv
-
-# Kích hoạt virtual environment
-venv\Scripts\activate
-
-# Cài core packages (khuyến nghị)
-pip install -r requirements.txt
-
-# Nếu cần ML packages nâng cao (tùy chọn)
-pip install -r requirements-ml.txt
+```
+Điện thoại giáo viên                                Máy chủ
+┌─────────────────────────────────────┐             ┌────────────────────────────┐
+│ Flutter (Riverpod)                  │             │ Caddy (HTTPS tự động)      │
+│   camera → face_bridge → face_core  │   HTTPS     │   └─ schoolsmart-api       │
+│            (Rust, tract)            │ ──────────► │        (Rust, Axum, SQLx)  │
+│   SQLite mã hóa + hàng đợi gửi      │  đồng bộ    │        └─ PostgreSQL 18    │
+└─────────────────────────────────────┘             └────────────────────────────┘
 ```
 
-**Bước 3: Chạy backend**
+| Thư mục | Nội dung |
+| --- | --- |
+| `crates/face-core` | Phát hiện mặt (YuNet), kiểm tra chất lượng ảnh, chống giả mạo (MiniFASNet), tạo embedding (SFace), so khớp |
+| `crates/face-bridge` | Cầu nối Dart ↔ Rust (flutter_rust_bridge) |
+| `crates/api` | REST API và đồng bộ |
+| `school_smart_app` | Ứng dụng Android/iOS |
+| `deploy`, `docker-compose.yml`, `Dockerfile` | Triển khai |
+| `scripts/fetch_models.py` | Tải model, có kiểm tra SHA-256 |
+
+Các quyết định chính:
+
+- **Nhận diện trên máy.** Ảnh không rời khỏi điện thoại; chỉ embedding 128 số thực được đồng bộ, và được mã hóa ở cả máy chủ (ChaCha20-Poly1305) lẫn thiết bị (SQLite3 Multiple Ciphers).
+- **Offline trước.** Mọi lượt điểm danh ghi vào SQLite trước rồi mới gửi. Gửi lại nhiều lần không tạo bản ghi trùng; khi hai thiết bị cùng điểm danh, lượt có thời điểm muộn hơn được giữ.
+- **`tract` thay vì ONNX Runtime.** Thuần Rust, không cần thư viện C++ kèm theo cho từng kiến trúc. Trên máy x86 thử nghiệm nó chậm hơn ONNX Runtime khoảng 2 lần ở bước tạo embedding.
+- **Không dùng vector database.** Mỗi thiết bị chỉ so khớp trong một lớp, nên duyệt tuần tự trong RAM là đủ.
+- **Giấy phép.** YuNet (MIT), SFace và MiniFASNet (Apache-2.0) cho phép dùng thương mại. Các model InsightFace thì không.
+
+## Phát triển
+
+Cần Rust 1.101, Flutter 3.47, PostgreSQL 18, Python 3. Build Android cần thêm Android SDK + NDK; build iOS cần macOS + Xcode.
+
 ```bash
-# Chạy với uvicorn
-python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-```
+python scripts/fetch_models.py
 
-#### Giải pháp 2 – Dùng Conda (khuyến nghị cho Windows)
+export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/schoolsmart
+export JWT_SECRET=$(openssl rand -base64 48 | tr -d '\r\n')
+export TEMPLATE_KEY=$(openssl rand -base64 32 | tr -d '\r\n')
+ADMIN_PASSWORD='...' cargo run -p schoolsmart-api -- create-admin admin "Quản trị"
+cargo run --release -p schoolsmart-api
 
-**Bước 1: Cài Miniconda**
-```bash
-# Tải và cài Miniconda từ: https://docs.conda.io/en/latest/miniconda.html
-# Restart terminal sau khi cài
-
-# Tạo environment mới
-conda create -n schoolsmart python=3.11
-conda activate schoolsmart
-
-# Cài dlib và insightface từ conda (tránh build)
-conda install -c conda-forge dlib
-conda install -c conda-forge insightface
-
-# Cài các package còn lại
-pip install -r requirements.txt
-```
-
-### Frontend Setup (Flutter)
-
-**Bước 1: Cài Flutter SDK**
-```bash
-# Tải Flutter từ: https://flutter.dev/docs/get-started/install
-# Thêm Flutter vào PATH
-flutter doctor
-```
-
-**Bước 2: Chạy Flutter app**
-```bash
-# Vào thư mục Flutter app
 cd school_smart_app
-
-# Get dependencies
-flutter pub get
-
-# Chạy trên Android
-flutter run -d android
-
-# Chạy trên iOS
-flutter run -d ios
-
-# Chạy trên Windows
-flutter run -d windows
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-### Database Setup
+`10.0.2.2` là máy tính nhìn từ Android emulator. Trên Windows nên dùng `127.0.0.1` thay cho `localhost` trong `DATABASE_URL`.
 
-**PostgreSQL:**
+### Kiểm tra
+
 ```bash
-# Tạo database
-psql -U postgres
-CREATE DATABASE schoolsmart;
-\q
+cargo fmt --all --check
+cargo clippy --workspace --all-targets
+cargo test --workspace
 
-# Hoặc dùng Docker
-docker run --name postgres-schoolsmart \
-  -e POSTGRES_USER=postgres \
-  -e POSTGRES_PASSWORD=123456 \
-  -e POSTGRES_DB=schoolsmart \
-  -p 5432:5432 \
-  -d postgres:15
+cd school_smart_app
+flutter analyze
+flutter test
 ```
 
-## API Endpoints
+Test của API tạo database tạm trên máy chủ trong `DATABASE_URL`. Không chạy hai lượt cùng lúc.
 
-### Authentication
-- `POST /api/v1/auth/register` - Đăng ký user mới
-- `POST /api/v1/auth/login` - Đăng nhập (JSON format)
-- `POST /api/v1/auth/refresh` - Làm mới access token
-- `POST /api/v1/auth/logout` - Đăng xuất
-- `GET /api/v1/auth/me` - Lấy thông tin user hiện tại
+Test cầu nối Dart ↔ Rust chỉ chạy khi có hai biến sau, nếu không sẽ được bỏ qua:
 
-### Students
-- `GET /api/v1/students` - Lấy danh sách học sinh
-- `POST /api/v1/students` - Thêm học sinh mới
-- `PUT /api/v1/students/{id}` - Cập nhật thông tin học sinh
-- `DELETE /api/v1/students/{id}` - Xóa học sinh
+- `FACE_BRIDGE_LIB`: thư viện từ `cargo build --release -p face_bridge`.
+- `FACE_SAMPLES`: thư mục ảnh, mỗi người một thư mục con, từ 5 ảnh trở lên; thư mục cuối theo thứ tự tên là "người lạ".
 
-### Attendance
-- `GET /api/v1/attendance` - Lấy lịch sử điểm danh
-- `POST /api/v1/attendance` - Ghi điểm danh mới
-- `GET /api/v1/attendance/reports` - Báo cáo điểm danh
+### Sinh lại mã
 
-## Quy trình hoạt động
-1. **Thu thập dữ liệu**: Chụp 3-5 ảnh học sinh, tạo embedding vector
-2. **Điểm danh**: Nhận diện khuôn mặt real-time, ghi log thời gian
-3. **Đồng bộ**: Gửi dữ liệu lên server khi có mạng
-4. **Xử lý học sinh mới**: Thêm khuôn mặt mới vào hệ thống
-5. **Báo cáo**: Thống kê và xuất báo cáo
+| Khi sửa | Chạy |
+| --- | --- |
+| `crates/face-bridge/src/api.rs` | `flutter_rust_bridge_codegen generate` trong `school_smart_app`, rồi `cargo fmt --all` |
+| Bảng trong `lib/data/database.dart` | `dart run build_runner build` |
+| Câu SQL trong `crates/api` | `cargo sqlx prepare --workspace -- --all-targets -p schoolsmart-api` |
+| `lib/l10n/*.arb` | `flutter gen-l10n` |
 
-## Cấu trúc dự án
-```
-SchoolSmart/
-├── school_smart_app/    # Flutter app (Android, iOS, Windows, Web)
-│   ├── lib/            # Dart source code
-│   ├── android/        # Android specific code
-│   ├── ios/            # iOS specific code
-│   ├── windows/        # Windows specific code
-│   └── pubspec.yaml    # Flutter dependencies
-├── backend/            # Python FastAPI server
-│   ├── app/           # Application code
-│   ├── requirements.txt          # Full requirements
-│   └── requirements-others.txt   # Requirements without dlib/insightface
-├── ai-models/          # AI models và scripts
-├── docs/              # Tài liệu kỹ thuật
-└── scripts/           # Scripts hỗ trợ
+## Triển khai
+
+1. Trỏ DNS của tên miền về máy chủ, mở cổng 80 và 443.
+2. `cp .env.example .env` rồi điền:
+
+   | Biến | Giá trị |
+   | --- | --- |
+   | `SITE_ADDRESS` | Tên miền, ví dụ `api.truong.edu.vn` |
+   | `POSTGRES_PASSWORD` | `openssl rand -hex 24` |
+   | `JWT_SECRET` | `openssl rand -base64 48` (một dòng) |
+   | `TEMPLATE_KEY` | `openssl rand -base64 32` |
+
+3. Khởi động và tạo tài khoản quản trị:
+
+   ```bash
+   docker compose up -d --build
+   docker compose run --rm -e ADMIN_PASSWORD='...' api create-admin admin "Quản trị"
+   ```
+
+Migration chạy tự động khi API khởi động.
+
+**Sao lưu `TEMPLATE_KEY` tách khỏi bản sao lưu database.** Mất khóa này thì mọi khuôn mặt phải đăng ký lại. Đổi `JWT_SECRET` chỉ khiến access token hiện tại hết hiệu lực.
+
+```bash
+docker compose exec -T postgres pg_dump -U schoolsmart -Fc schoolsmart > schoolsmart.dump
 ```
 
-## Troubleshooting
+### Phát hành ứng dụng
 
-### Lỗi build Flutter
-- **Nguyên nhân**: NDK version mismatch
-- **Giải pháp**: Sử dụng NDK version ổn định (25.2.9519653)
+1. Đổi `com.example.school_smart_app` thành mã ứng dụng của trường ở `android/app/build.gradle.kts` và trong Xcode. Google Play không nhận `com.example`.
+2. Tạo `school_smart_app/android/key.properties` với `storeFile`, `storePassword`, `keyAlias`, `keyPassword`. Thiếu file này, bản release được ký bằng khóa debug và không dùng để phát hành được.
+3. `flutter build appbundle --release --dart-define=API_BASE_URL=https://<tên miền>/api/v1`
 
-### Lỗi build dlib trên Windows
-- **Nguyên nhân**: Thiếu Visual Studio Build Tools
-- **Giải pháp**: Cài đầy đủ workload C++ hoặc dùng Conda
+Bản release từ chối địa chỉ không phải `https`.
 
-### Lỗi kết nối database
-- **Nguyên nhân**: PostgreSQL chưa chạy hoặc sai thông tin
-- **Giải pháp**: Kiểm tra service PostgreSQL hoặc dùng Docker
+## API
 
-### Lỗi import modules
-- **Nguyên nhân**: Thiếu packages hoặc sai thứ tự cài đặt
-- **Giải pháp**: Cài theo đúng thứ tự: cmake → boost → dlib → insightface → requirements-others.txt
+Tất cả nằm dưới `/api/v1`, dùng `Authorization: Bearer <access_token>` trừ ba đường dẫn đầu.
 
-### Lỗi login API
-- **Nguyên nhân**: OAuth2 form data format
-- **Giải pháp**: Backend đã được sửa để chấp nhận JSON format
+| Phương thức | Đường dẫn | Quyền |
+| --- | --- | --- |
+| POST | `/auth/login`, `/auth/refresh`, `/auth/logout` | công khai |
+| GET, PUT | `/auth/me`, `/auth/password` | đã đăng nhập |
+| GET, POST, PATCH | `/users`, `/users/{id}` | quản trị |
+| GET, POST, PATCH | `/classes`, `/classes/{id}` | xem: theo lớp; sửa: quản trị |
+| GET, PUT | `/classes/{id}/teachers` | quản trị |
+| GET, POST, PUT, DELETE | `/students`, `/students/{id}` | theo lớp |
+| PUT, DELETE | `/students/{id}/faces` | theo lớp |
+| POST | `/attendance/batch` | theo lớp |
+| GET | `/attendance/report` | theo lớp |
+| GET | `/sync?since=&scope=` | theo lớp |
 
-## Đóng góp
-Vui lòng đọc [CONTRIBUTING.md](CONTRIBUTING.md) để biết cách đóng góp vào dự án.
+`/health` cho biết tiến trình còn sống, `/ready` kiểm tra thêm database. Không có đăng ký công khai: quản trị viên tạo tài khoản giáo viên.
 
-## Giấy phép
-MIT License - xem [LICENSE](LICENSE) để biết thêm chi tiết.
+## Độ chính xác và giới hạn
+
+Trên 2.000 cặp ảnh LFW, SFace đạt khoảng 99,3% ở ngưỡng tốt nhất. Ứng dụng dùng ngưỡng chặt hơn: độ giống ≥ 0,45, hơn người thứ hai ≥ 0,06, và 3 trong 5 khung hình gần nhất phải khớp. Ở ngưỡng gần đó (0,46), 95,2% cặp cùng người được chấp nhận và không cặp khác người nào bị nhận nhầm.
+
+Trước khi dùng thật cần đo thêm:
+
+- Độ chính xác trên học sinh của trường. LFW chủ yếu là người lớn, nên không đại diện cho trẻ em, anh chị em ruột hay sinh đôi.
+- Khả năng chặn ảnh in và màn hình. Hiện mới biết 88,4% ảnh LFW thật vượt ngưỡng chống giả mạo; tỷ lệ chặn ảnh giả chưa được đo.
+- Tốc độ trên điện thoại thật.
+
+Khuôn mặt là dữ liệu sinh trắc học của trẻ em. Nhà trường cần có sự đồng ý của phụ huynh và rà soát pháp lý về bảo vệ dữ liệu cá nhân trước khi triển khai. Điểm danh thủ công luôn có sẵn cho học sinh không đăng ký khuôn mặt.
